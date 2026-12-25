@@ -1,0 +1,26 @@
+<template>
+    <article class="slds-card slds-p-around_medium">
+        <h2 class="slds-text-heading_medium">Has this device been recalled?</h2>
+        <form onsubmit={handleSubmit}>
+            <label class="slds-form-element__label">
+                Scan the barcode, or type the device number
+                <input class="slds-input" type="text" autocomplete="off" value={barcode} />
+            </label>
+            <button class="slds-button slds-button_brand" type="submit">Look it up</button>
+        </form>
+        <div aria-live="polite">
+            <p lwc:if={loading}>Checking the FDA notices…</p>
+            <p lwc:if={error} class="problem" role="alert">{error}</p>
+            <p lwc:if={message} class={messageClass}>{message}</p>
+        </div>
+        <ul lwc:if={rows.length}>
+            <template for:each={rows} for:item="row">
+                <li key={row.key} class="notice">
+                    <a href={row.link} target="_blank" rel="noopener noreferrer">{row.product}</a>
+                    <p>{row.reason}</p>
+                    <p class="small">{row.firm}, posted {row.posted}, {row.state}</p>
+                </li>
+            </template>
+        </ul>
+    </article>
+</template>

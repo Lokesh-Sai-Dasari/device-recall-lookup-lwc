@@ -1,0 +1,8 @@
+node_modules/
+data/
+out/
+preview/dist/
+coverage/
+.sfdx/
+.sf/
+spec*.json

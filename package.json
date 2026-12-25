@@ -1,0 +1,17 @@
+{
+  "name": "device-recall-lookup-lwc",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "sfdx-lwc-jest",
+    "preview": "rollup -c preview/rollup.config.mjs && node preview/serve.mjs",
+    "evaluate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON evaluate.mjs"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "9.3.11",
+    "@lwc/engine-dom": "9.3.11",
+    "@rollup/plugin-replace": "6.0.3",
+    "@salesforce/sfdx-lwc-jest": "8.0.2",
+    "rollup": "4.53.3"
+  }
+}
